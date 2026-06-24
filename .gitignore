@@ -1,0 +1,17 @@
+# Python runtime files
+__pycache__/
+*.py[cod]
+.venv/
+
+# Local sensor recordings and preview data
+test-data/
+real-data/
+pms7003-data/
+*.csv
+config.json
+*.log
+
+# Local environment and operating-system files
+.env
+.DS_Store
+Thumbs.db

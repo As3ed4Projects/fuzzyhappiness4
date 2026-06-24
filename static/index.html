@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101917">
+  <title>PMS7003 Air Monitor</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <p class="eyebrow">PORTABLE AIR MONITOR</p>
+        <h1>PMS7003</h1>
+      </div>
+      <div id="connection" class="status waiting"><span></span> Connecting</div>
+    </header>
+
+    <section class="reference-panel" aria-label="PM2.5 and PM10 level reference">
+      <img src="/static/pm_levels.png" alt="AQI categories with PM2.5 and PM10 concentration ranges and health impacts">
+    </section>
+
+    <div class="section-heading">
+      <div>
+        <p class="label">ATMOSPHERIC ENVIRONMENT</p>
+        <h2>Current mass concentration</h2>
+      </div>
+      <label class="average-control" for="average-window">
+        <span>Average over</span>
+        <select id="average-window">
+          <option value="60">1 minute</option>
+          <option value="180">3 minutes</option>
+          <option value="300" selected>5 minutes</option>
+          <option value="600">10 minutes</option>
+          <option value="900">15 minutes</option>
+          <option value="1800">30 minutes</option>
+          <option value="3600">60 minutes</option>
+        </select>
+      </label>
+    </div>
+    <section class="readings" aria-label="Current atmospheric particulate readings">
+      <article class="reading pm1">
+        <p>PM1.0</p>
+        <strong id="pm1">—</strong>
+        <span>µg/m³</span>
+        <small id="avg-pm1" class="average-note">— average</small>
+      </article>
+      <article class="reading pm25">
+        <p>PM2.5</p>
+        <strong id="pm25">—</strong>
+        <span>µg/m³</span>
+        <small id="avg-pm25" class="average-note">— average</small>
+      </article>
+      <article class="reading pm10">
+        <p>PM10</p>
+        <strong id="pm10">—</strong>
+        <span>µg/m³</span>
+        <small id="avg-pm10" class="average-note">— average</small>
+      </article>
+    </section>
+
+    <section class="all-values" aria-label="All additional PMS7003 values">
+      <article class="data-panel">
+        <div class="data-panel-title">
+          <div><p class="label">FACTORY CALIBRATION</p><h2>Standard particle · CF=1</h2></div>
+          <p>µg/m³</p>
+        </div>
+        <div class="metric-grid three">
+          <div class="metric"><span>PM1.0</span><strong id="cf1-pm1">—</strong><small id="avg-cf1-pm1">— avg</small></div>
+          <div class="metric"><span>PM2.5</span><strong id="cf1-pm25">—</strong><small id="avg-cf1-pm25">— avg</small></div>
+          <div class="metric"><span>PM10</span><strong id="cf1-pm10">—</strong><small id="avg-cf1-pm10">— avg</small></div>
+        </div>
+      </article>
+
+      <article class="data-panel">
+        <div class="data-panel-title">
+          <div><p class="label">CUMULATIVE PARTICLE COUNTS</p><h2>Particles per 0.1 litre</h2></div>
+          <p>Each value means “larger than”</p>
+        </div>
+        <div class="metric-grid six">
+          <div class="metric"><span>&gt;0.3 µm</span><strong id="particles-03">—</strong><small id="avg-particles-03">— avg</small></div>
+          <div class="metric"><span>&gt;0.5 µm</span><strong id="particles-05">—</strong><small id="avg-particles-05">— avg</small></div>
+          <div class="metric"><span>&gt;1.0 µm</span><strong id="particles-10">—</strong><small id="avg-particles-10">— avg</small></div>
+          <div class="metric"><span>&gt;2.5 µm</span><strong id="particles-25">—</strong><small id="avg-particles-25">— avg</small></div>
+          <div class="metric"><span>&gt;5.0 µm</span><strong id="particles-50">—</strong><small id="avg-particles-50">— avg</small></div>
+          <div class="metric"><span>&gt;10 µm</span><strong id="particles-100">—</strong><small id="avg-particles-100">— avg</small></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="chart-panel">
+      <div class="panel-title">
+        <div>
+          <p class="label">LIVE TREND</p>
+          <h2>Last five minutes</h2>
+        </div>
+        <div class="legend" aria-label="Chart legend">
+          <span class="legend-pm1">PM1.0</span>
+          <span class="legend-pm25">PM2.5</span>
+          <span class="legend-pm10">PM10</span>
+        </div>
+      </div>
+      <canvas id="chart" height="260" aria-label="Particulate readings over time"></canvas>
+    </section>
+
+    <section class="details" aria-label="Sensor and connection diagnostics">
+      <div><p class="label">AVERAGE WINDOW</p><p id="averages">—</p></div>
+      <div><p class="label">LAST READING</p><p id="last-reading">—</p></div>
+      <div><p class="label">SERIAL CONNECTION</p><p id="serial-port">—</p></div>
+      <div><p class="label">SENSOR FIRMWARE BYTE</p><p id="firmware-version">—</p></div>
+      <div><p class="label">SENSOR STATUS BYTE</p><p id="sensor-status">—</p></div>
+      <div><p class="label">VALID / BAD FRAMES</p><p id="frame-counts">—</p></div>
+      <a class="download" href="/api/today.csv">Download today’s CSV</a>
+    </section>
+
+    <footer>
+      Keep the inlet and outlet clear. Use consistent placement and settling time for each measurement.
+    </footer>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

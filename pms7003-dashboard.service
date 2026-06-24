@@ -1,0 +1,23 @@
+[Unit]
+Description=PMS7003 air-quality dashboard
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=__APP_USER__
+SupplementaryGroups=dialout
+WorkingDirectory=/opt/pms7003-dashboard
+ExecStart=/usr/bin/python3 /opt/pms7003-dashboard/app.py --port auto --host 0.0.0.0 --web-port 8000 --data-dir /var/lib/pms7003-dashboard
+Restart=always
+RestartSec=3
+Environment=PYTHONUNBUFFERED=1
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/pms7003-dashboard
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target
